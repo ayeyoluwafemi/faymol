@@ -74,7 +74,7 @@ PROJECTS = [
             'Commission (CAC), paid from the wallet or by bank transfer.'
         ),
         'features': '\n'.join([
-            'Wallet funding through Paystack and Monnify',
+            'Wallet funding by bank transfer to a dedicated PayVessel virtual account',
             'Instant airtime for MTN, Glo, Airtel and 9mobile',
             'SME, gifting and corporate data bundles',
             'Prepaid and postpaid electricity tokens',
@@ -87,9 +87,9 @@ PROJECTS = [
             'In production, handling real customer payments',
             'Automated delivery through provider API integrations, with automatic refunds when a purchase fails',
             'Modular Django architecture: separate apps for airtime, data, bills, payments and the wallet',
-            'Deployed on Nginx and Gunicorn with PostgreSQL',
+            'Deployed on Nginx and Gunicorn with MySQL',
         ]),
-        'technologies': 'Python, Django, PostgreSQL, JavaScript, Bootstrap 5, REST API integrations, Paystack, Monnify, Nginx, Gunicorn',
+        'technologies': 'Python, Django, MySQL, JavaScript, Bootstrap, REST API integrations, PayVessel, Nginx, Gunicorn',
         'status': Project.STATUS_LIVE,
         'live_url': 'https://edenvtu.com.ng/',
         'live_label': 'Visit EdenVTU',
