@@ -133,7 +133,14 @@ class PageTests(TestCase):
         irms.refresh_from_db()
         self.assertTrue(irms.image.name.endswith('.jpg'))
         self.assertEqual(irms.tagline, 'Edited too')
+        # Each project gets its screenshots once; a rerun does not duplicate them
         for project in Project.objects.all():
+            self.assertEqual(project.gallery.count(), 6)
+        detail = self.client.get('/projects/eden-finance/')
+        self.assertContains(detail, 'Budgets with warnings')
+        for project in Project.objects.all():
+            for shot in project.gallery.all():
+                shot.image.delete(save=False)
             if project.image:
                 project.image.delete(save=False)
 

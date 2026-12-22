@@ -4,7 +4,9 @@ Load the starting portfolio projects.
     python manage.py load_portfolio            # add any that are missing
     python manage.py load_portfolio --update   # also overwrite existing ones with this text
 
-Projects edited in the admin are left alone unless --update is given.
+Projects edited in the admin are left alone unless --update is given. A missing
+cover or an empty screenshot gallery is filled in either way.
+Screenshots use fictional sample data, captured from each app running locally.
 Facts come from each project's README, docs and live site.
 """
 
@@ -13,9 +15,37 @@ from pathlib import Path
 from django.core.files import File
 from django.core.management.base import BaseCommand
 
-from website.models import Project
+from website.models import Project, ProjectImage
 
 SEED_DIR = Path(__file__).resolve().parents[2] / 'portfolio_seed'
+
+# Screenshots per project: folder under portfolio_seed/gallery/, then (file, caption).
+GALLERIES = {
+    'edenvtu': ('edenvtu', [
+        ('1-dashboard.jpg', 'Customer dashboard: wallet balance, quick services and recent activity'),
+        ('2-airtime.jpg', 'Airtime top-up for MTN, Glo, Airtel and 9mobile'),
+        ('3-data.jpg', 'SME data bundles, priced from the plan list'),
+        ('4-electricity.jpg', 'Electricity tokens, with meter verification before payment'),
+        ('5-cac.jpg', 'CAC business name registration, paid from the wallet'),
+        ('6-history.jpg', 'Full transaction history across funding, data, airtime and bills'),
+    ]),
+    'invoice-receipt-management-system': ('irms', [
+        ('1-dashboard.jpg', 'Business dashboard: invoiced, received, outstanding and overdue'),
+        ('2-invoices.jpg', 'Invoice list with draft, issued, paid and overdue status'),
+        ('3-invoice.jpg', 'Invoice record with line items, payments and balance due'),
+        ('4-receipt.jpg', 'Receipt issued automatically for each payment'),
+        ('5-analytics.jpg', 'Invoice analytics and receivables aging'),
+        ('6-outstanding.jpg', 'Outstanding invoices report, exportable to PDF, Excel and CSV'),
+    ]),
+    'eden-finance': ('eden-finance', [
+        ('1-dashboard.jpg', 'Personal finance dashboard: income, spending and net worth'),
+        ('2-charts.jpg', 'Monthly income and expenses, top spending categories and income sources'),
+        ('3-transactions.jpg', 'Transactions, searchable by account, category and type'),
+        ('4-budgets.jpg', 'Budgets with warnings as spending nears the limit'),
+        ('5-cash-flow.jpg', 'Cash flow statement with monthly savings rate'),
+        ('6-net-worth.jpg', 'Net worth statement at market and book value'),
+    ]),
+}
 
 PROJECTS = [
     {
@@ -37,8 +67,8 @@ PROJECTS = [
         ),
         'solution': (
             'EdenVTU brings these services together in one secure account. Customers fund a wallet through '
-            'integrated payment gateways, then buy services that are delivered automatically through the '
-            'VTpass API. Every purchase and wallet movement is recorded, so customers and administrators can '
+            'integrated payment gateways, then buy services that are delivered automatically through '
+            'integrated service provider APIs. Every purchase and wallet movement is recorded, so customers and administrators can '
             'see exactly what happened.\n\n'
             'The platform also handles business name and company registration with the Corporate Affairs '
             'Commission (CAC), paid from the wallet or by bank transfer.'
@@ -55,11 +85,11 @@ PROJECTS = [
         ]),
         'highlights': '\n'.join([
             'In production, handling real customer payments',
-            'Automated service delivery through the VTpass API',
+            'Automated delivery through provider API integrations, with automatic refunds when a purchase fails',
             'Modular Django architecture: separate apps for airtime, data, bills, payments and the wallet',
             'Deployed on Nginx and Gunicorn with PostgreSQL',
         ]),
-        'technologies': 'Python, Django, PostgreSQL, JavaScript, Bootstrap 5, VTpass API, Paystack, Monnify, Nginx, Gunicorn',
+        'technologies': 'Python, Django, PostgreSQL, JavaScript, Bootstrap 5, REST API integrations, Paystack, Monnify, Nginx, Gunicorn',
         'status': Project.STATUS_LIVE,
         'live_url': 'https://edenvtu.com.ng/',
         'live_label': 'Visit EdenVTU',
@@ -182,6 +212,7 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.SUCCESS(f'Added cover: {project.title}'))
                 else:
                     self.stdout.write(f'Kept existing: {project.title}')
+                self._attach_gallery(project)
                 continue
 
             created = project is None
@@ -195,8 +226,21 @@ class Command(BaseCommand):
                 self._attach_cover(project, cover)
             project.save()
             self.stdout.write(self.style.SUCCESS(f'{"Added" if created else "Updated"}: {project.title}'))
+            self._attach_gallery(project)
 
     @staticmethod
     def _attach_cover(project, cover):
         with open(SEED_DIR / cover, 'rb') as fh:
             project.image.save(cover, File(fh), save=False)
+
+    def _attach_gallery(self, project):
+        """Add the seed screenshots, only if the project has none yet."""
+        if project.slug not in GALLERIES or project.gallery.exists():
+            return
+        folder, shots = GALLERIES[project.slug]
+        for order, (filename, caption) in enumerate(shots, start=1):
+            shot = ProjectImage(project=project, caption=caption, order=order)
+            with open(SEED_DIR / 'gallery' / folder / filename, 'rb') as fh:
+                shot.image.save(f'{project.slug}-{filename}', File(fh), save=False)
+            shot.save()
+        self.stdout.write(self.style.SUCCESS(f'Added {len(shots)} screenshots: {project.title}'))
