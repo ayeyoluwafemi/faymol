@@ -1,0 +1,13 @@
+<div class="browser{% if large %} browser-lg{% endif %}">
+    <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span>
+        {% if project.live_url %}<em>{{ project.live_url|cut:"https://"|cut:"http://"|truncatechars:40 }}</em>{% endif %}
+    </div>
+    {% if project.image %}
+        <img src="{{ project.image.url }}" alt="Screenshot of {{ project.title }}" loading="lazy" width="1440" height="900">
+    {% else %}
+        <div class="cover-placeholder" aria-hidden="true">
+            <span class="cover-title">{{ project.title }}</span>
+            <span class="cover-label">{{ project.category }}</span>
+        </div>
+    {% endif %}
+</div>

@@ -1,0 +1,14 @@
+<article class="work-card">
+    <a class="work-link" href="{{ project.get_absolute_url }}">
+        {% include 'website/_project_cover.html' %}
+        <div class="work-body">
+            <div class="feature-tags">
+                <span class="tag">{{ project.category }}</span>
+                <span class="status status-{{ project.status }}">{{ project.get_status_display }}</span>
+            </div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.summary }}</p>
+            <span class="link-arrow">Explore the project</span>
+        </div>
+    </a>
+</article>

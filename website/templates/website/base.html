@@ -1,0 +1,81 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Femi Ayeyemi · Software developer and solutions builder{% endblock %}</title>
+    <meta name="description" content="{% block description %}Femi Ayeyemi builds websites, web applications, business and financial software, data tools and automation that solve real-world problems for businesses, individuals and organisations.{% endblock %}">
+    <link rel="canonical" href="{{ SITE_URL }}{{ request.path }}">
+
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="Femi Ayeyemi">
+    <meta property="og:title" content="{% block og_title %}Femi Ayeyemi · Software developer and solutions builder{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Websites, web applications, business and financial software built to solve real problems. See the projects and live demos.{% endblock %}">
+    <meta property="og:url" content="{{ SITE_URL }}{{ request.path }}">
+    <meta property="og:image" content="{{ SITE_URL }}{% static 'website/img/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@femi_ayeyemi">
+
+    <link rel="icon" href="{% static 'website/img/favicon.svg' %}" type="image/svg+xml">
+    <meta name="theme-color" content="#14281f">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'website:home' %}" aria-label="Femi Ayeyemi, home">
+                <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                    <rect width="40" height="40" rx="10" fill="currentColor"/>
+                    <path d="M11 29V11h11M11 20h8" stroke="#f6f3ea" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 29l5-14 5 14M24.2 24h5.6" stroke="#e3b341" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="brand-name">Femi Ayeyemi</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+                <span class="sr-only">Menu</span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" data-nav>
+                {% if HAS_PROJECTS %}<a href="{% url 'website:projects' %}">Projects</a>{% endif %}
+                <a href="{% url 'website:home' %}#services">Services</a>
+                <a href="{% url 'website:home' %}#approach">Approach</a>
+                <a href="{% url 'website:home' %}#about">About</a>
+                <a class="button button-small" href="{% url 'website:home' %}#contact">Let's talk</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <p class="footer-name">Femi Ayeyemi</p>
+                <p class="footer-tag">Software developer and solutions builder.</p>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>
+                <a href="https://linkedin.com/in/ayeyoluwafemi" rel="noopener" target="_blank">LinkedIn</a>
+                <a href="https://github.com/ayeyoluwafemi" rel="noopener" target="_blank">GitHub</a>
+                <a href="https://www.youtube.com/@Femi_Ayeyemi" rel="noopener" target="_blank">YouTube</a>
+            </div>
+            <p class="footer-copy">&copy; {% now "Y" %} Femi Ayeyemi</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'website/js/site.js' %}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

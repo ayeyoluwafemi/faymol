@@ -1,0 +1,12 @@
+{% extends 'website/base.html' %}
+{% block title %}Page not found · Femi Ayeyemi{% endblock %}
+{% block content %}
+<section class="section error-page">
+    <div class="container container-narrow">
+        <p class="eyebrow">404</p>
+        <h1 class="display display-sm">That page isn't here.</h1>
+        <p class="lede">It may have moved when the site was redesigned.</p>
+        <a class="button" href="{% url 'website:home' %}">Go to the homepage</a>
+    </div>
+</section>
+{% endblock %}

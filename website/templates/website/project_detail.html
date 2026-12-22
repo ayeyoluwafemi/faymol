@@ -1,0 +1,100 @@
+{% extends 'website/base.html' %}
+
+{% block title %}{{ project.title }} · Projects · Femi Ayeyemi{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ project.title }}: {{ project.tagline }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<article class="project">
+    <header class="project-hero">
+        <div class="container">
+            <a class="link-back" href="{% url 'website:projects' %}">All projects</a>
+            <div class="project-hero-grid">
+                <div>
+                    <div class="feature-tags">
+                        <span class="tag">{{ project.category }}</span>
+                        <span class="status status-{{ project.status }}">{{ project.get_status_display }}</span>
+                    </div>
+                    <h1 class="display display-sm">{{ project.title }}</h1>
+                    <p class="lede">{{ project.tagline }}</p>
+                    {% include 'website/_project_links.html' %}
+                </div>
+                <dl class="project-meta">
+                    {% if project.role %}<div><dt>Role</dt><dd>{{ project.role }}</dd></div>{% endif %}
+                    {% if project.technology_list %}
+                    <div><dt>Built with</dt><dd><ul class="tech" role="list">{% for t in project.technology_list %}<li>{{ t }}</li>{% endfor %}</ul></dd></div>
+                    {% endif %}
+                    <div><dt>Status</dt><dd>{{ project.get_status_display }}</dd></div>
+                </dl>
+            </div>
+        </div>
+    </header>
+
+    <div class="container project-cover">
+        {% include 'website/_project_cover.html' with large=True %}
+    </div>
+
+    <div class="container container-narrow project-body">
+        <p class="project-summary">{{ project.summary }}</p>
+
+        <section>
+            <h2>The problem</h2>
+            {{ project.problem|linebreaks }}
+        </section>
+
+        <section>
+            <h2>The solution</h2>
+            {{ project.solution|linebreaks }}
+        </section>
+
+        {% if project.feature_list %}
+        <section>
+            <h2>Key features</h2>
+            <ul class="feature-grid" role="list">
+                {% for item in project.feature_list %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if project.highlight_list %}
+        <section class="project-highlights">
+            <h2>Highlights</h2>
+            <ul class="ticks" role="list">
+                {% for item in project.highlight_list %}<li>{{ item }}</li>{% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </div>
+
+    {% if project.gallery.all %}
+    <div class="container project-gallery">
+        <h2 class="heading heading-sm">Screenshots</h2>
+        <div class="gallery-grid">
+            {% for shot in project.gallery.all %}
+            <figure>
+                <a href="{{ shot.image.url }}" target="_blank" rel="noopener"><img src="{{ shot.image.url }}" alt="{{ shot.caption|default:project.title }}" loading="lazy"></a>
+                {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <aside class="container container-narrow case-cta">
+        <h2>Need something like this?</h2>
+        <p>Tell me about the problem you want to solve. The first conversation is free.</p>
+        <a class="button" href="{% url 'website:home' %}#contact">Let's build your solution</a>
+    </aside>
+
+    {% if others %}
+    <div class="container case-others">
+        <h2 class="heading heading-sm">More projects</h2>
+        <div class="card-grid">
+            {% for project in others %}{% include 'website/_project_card.html' %}{% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</article>
+{% endblock %}

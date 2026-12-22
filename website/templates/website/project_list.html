@@ -1,0 +1,30 @@
+{% extends 'website/base.html' %}
+
+{% block title %}Projects · Femi Ayeyemi{% endblock %}
+{% block description %}Websites, web applications, business and financial software built by Femi Ayeyemi, with live demos where available.{% endblock %}
+
+{% block content %}
+<section class="section page-head">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Projects</p>
+            <h1 class="display display-sm">Things I've built</h1>
+            <p class="lede">Software in real use across payments, business and personal finance. Open any project to see the problem it solves, how it works, and where to try it.</p>
+        </div>
+        {% if projects %}
+        <div class="card-grid">
+            {% for project in projects %}{% include 'website/_project_card.html' %}{% endfor %}
+        </div>
+        {% else %}
+        <p class="lede">New projects are being added. In the meantime, <a href="{% url 'website:home' %}#contact">get in touch</a>.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section section-contact cta-band">
+    <div class="container cta-band-inner">
+        <h2 class="heading heading-light">Have a problem to solve? Let's talk.</h2>
+        <a class="button button-light" href="{% url 'website:home' %}#contact">Start a conversation</a>
+    </div>
+</section>
+{% endblock %}

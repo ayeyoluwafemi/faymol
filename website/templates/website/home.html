@@ -1,0 +1,372 @@
+{% extends 'website/base.html' %}
+{% load static %}
+
+{% block head %}
+    {% if TURNSTILE_SITE_KEY %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Femi Ayeyemi",
+        "url": "{{ SITE_URL }}/",
+        "jobTitle": "Software developer",
+        "description": "Software developer building websites, web applications, business and financial software, data tools and automation.",
+        "sameAs": [
+            "https://linkedin.com/in/ayeyoluwafemi",
+            "https://github.com/ayeyoluwafemi"
+        ],
+        "knowsAbout": ["Web development", "Python", "Django", "Financial software", "Payments", "Data analytics", "Automation", "Quality assurance", "Food safety"]
+    }
+    </script>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Software developer · Solutions builder</p>
+            <h1 class="display">I build software that solves real problems.</h1>
+            <p class="lede">
+                I'm Femi Ayeyemi. I design and build websites, web applications and business software
+                for companies, organisations and individuals, from payment platforms to invoicing systems
+                to personal finance tools. Everything I build is made to be reliable, secure and easy to use.
+            </p>
+            <div class="hero-actions">
+                <a class="button" href="#contact">Let's build your solution</a>
+                <a class="button button-ghost" href="#work">See my work</a>
+            </div>
+            <ul class="hero-points" role="list">
+                <li>Live products handling real payments</li>
+                <li>Tested, secure and documented</li>
+                <li>You own the code and the data</li>
+            </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">Recent builds</span>
+                    <span class="panel-chip">In production</span>
+                </div>
+                <ul class="panel-rows" role="list">
+                    {% for project in projects|slice:":4" %}
+                    <li class="row-ok">
+                        <span class="row-label">{{ project.title }}</span>
+                        <span class="row-value">{{ project.get_status_display }}</span>
+                        <span class="row-status">{{ project.category }}</span>
+                    </li>
+                    {% empty %}
+                    <li class="row-ok"><span class="row-label">Digital services platform</span><span class="row-value">Live</span><span class="row-status">Payments</span></li>
+                    <li class="row-ok"><span class="row-label">Invoice and receipt system</span><span class="row-value">Live</span><span class="row-status">Business software</span></li>
+                    <li class="row-ok"><span class="row-label">Personal finance app</span><span class="row-value">Live demo</span><span class="row-status">Financial software</span></li>
+                    {% endfor %}
+                </ul>
+                <div class="panel-foot">
+                    <span>Python · Django · PostgreSQL</span>
+                    <span class="panel-export">Built, tested and deployed end to end</span>
+                </div>
+            </div>
+            <div class="panel panel-float">
+                <span class="float-label">Quality built in</span>
+                <span class="float-value">1,034 automated tests</span>
+                <span class="float-meta">in my invoicing system's release suite</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured work -->
+{% if projects %}
+<section class="section section-tint" id="work">
+    <div class="container">
+        <div class="section-head section-head-row">
+            <div>
+                <p class="eyebrow">Selected work</p>
+                <h2 class="heading">Products I've built and run</h2>
+                <p class="section-lede">Real software in real use. Each project page explains the problem, how I solved it, and where you can try it.</p>
+            </div>
+            {% if project_count > projects|length %}
+            <a class="link-arrow" href="{% url 'website:projects' %}">All {{ project_count }} projects</a>
+            {% endif %}
+        </div>
+
+        <div class="feature-list">
+            {% for project in projects %}
+            <article class="feature{% if forloop.counter|divisibleby:2 %} feature-flip{% endif %}">
+                <a class="feature-media" href="{{ project.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+                    {% include 'website/_project_cover.html' with large=True %}
+                </a>
+                <div class="feature-body">
+                    <div class="feature-tags">
+                        <span class="tag">{{ project.category }}</span>
+                        <span class="status status-{{ project.status }}">{{ project.get_status_display }}</span>
+                    </div>
+                    <h3><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+                    <p class="feature-tagline">{{ project.tagline }}</p>
+                    <p>{{ project.summary }}</p>
+                    {% if project.feature_list %}
+                    <ul class="ticks" role="list">
+                        {% for item in project.feature_list|slice:":3" %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                    {% include 'website/_project_links.html' with show_explore=True %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Services -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">What I build</p>
+            <h2 class="heading">Practical software for the problem in front of you</h2>
+            <p class="section-lede">Whether you need a website, a full platform, or a tool that replaces a spreadsheet nobody trusts, I start from the problem and build what actually solves it.</p>
+        </div>
+
+        <div class="service-grid">
+            <article class="service">
+                <span class="service-index">01</span>
+                <h3>Websites</h3>
+                <p>Fast, professional websites that explain what you do and turn visitors into enquiries, built to be easy to update yourself.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">02</span>
+                <h3>Web applications</h3>
+                <p>Platforms with user accounts, dashboards and payments, built for the way your customers and team actually work.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">03</span>
+                <h3>Business software</h3>
+                <p>Invoicing, records, customer management and internal tools that replace paperwork and scattered spreadsheets.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">04</span>
+                <h3>Financial software</h3>
+                <p>Wallets, payment integrations, ledgers and financial reporting, handled with the accuracy and audit trail money demands.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">05</span>
+                <h3>Data analytics</h3>
+                <p>Dashboards, reports and data pipelines that turn the records you already have into decisions, with exports to PDF, Excel and CSV.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">06</span>
+                <h3>Educational solutions</h3>
+                <p>Learning platforms, course and student management, and tools that help schools, trainers and learners work better.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">07</span>
+                <h3>Automation</h3>
+                <p>Connect your systems through APIs and automate repetitive tasks, so manual work and human error drop out of the process.</p>
+            </article>
+            <article class="service">
+                <span class="service-index">08</span>
+                <h3>Custom software</h3>
+                <p>Got a problem that doesn't fit a category? Tell me about it. Most of my best work started that way.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Experience and principles -->
+<section class="section section-dark">
+    <div class="container">
+        <div class="why-grid">
+            <div>
+                <p class="eyebrow eyebrow-light">Why work with me</p>
+                <h2 class="heading heading-light">I build software people can rely on.</h2>
+                <div class="industries">
+                    <p class="industries-label">Experience across</p>
+                    <ul class="chips" role="list">
+                        <li>Payments and digital services</li>
+                        <li>Invoicing and accounting</li>
+                        <li>Personal finance</li>
+                        <li>Business operations</li>
+                        <li>Data and reporting</li>
+                        <li>Food safety and quality assurance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="why-list">
+                <div class="why">
+                    <h3>Problem first, code second</h3>
+                    <p>I take time to understand how your business or process works before writing anything, so the software fits the problem rather than the other way round.</p>
+                </div>
+                <div class="why">
+                    <h3>Built to be trusted</h3>
+                    <p>Automated tests, audit trails, careful handling of money and data, and security by default. My background in quality assurance shapes how I build everything.</p>
+                </div>
+                <div class="why">
+                    <h3>End to end, and accountable</h3>
+                    <p>Design, development, deployment and support, from one person you can talk to directly. You get clear estimates, regular demos and documentation you can actually use.</p>
+                </div>
+            </div>
+        </div>
+
+        <aside class="specialist">
+            <div>
+                <p class="specialist-label">Specialist knowledge</p>
+                <h3>Food safety and quality assurance</h3>
+            </div>
+            <p>Before software, I worked in food safety and quality assurance. If you need record-keeping, inspection, traceability or compliance software, I already speak the language of HACCP, audits and corrective actions.</p>
+            <a class="link-arrow link-light" href="#contact">Discuss a compliance project</a>
+        </aside>
+    </div>
+</section>
+
+<!-- Approach -->
+<section class="section" id="approach">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Approach</p>
+            <h2 class="heading">How a project runs</h2>
+        </div>
+        <ol class="steps" role="list">
+            <li class="step">
+                <span class="step-num">1</span>
+                <h3>Free discovery call</h3>
+                <p>We talk through the problem, who it affects and what success looks like. You'll get an honest view on the best way to solve it, even if that isn't new software.</p>
+            </li>
+            <li class="step">
+                <span class="step-num">2</span>
+                <h3>Clear plan and quote</h3>
+                <p>I map out what's needed and agree a written scope, timeline and price for the first phase with you before any work begins.</p>
+            </li>
+            <li class="step">
+                <span class="step-num">3</span>
+                <h3>Build in small steps</h3>
+                <p>You see working software early and often, and your feedback shapes each next step. No disappearing for months.</p>
+            </li>
+            <li class="step">
+                <span class="step-num">4</span>
+                <h3>Launch and support</h3>
+                <p>Secure deployment, training, documentation, and ongoing support if you want it. The code and data are yours.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- Testimonials -->
+{% if testimonials %}
+<section class="section section-tint">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">Kind words</p>
+            <h2 class="heading">From people I've worked with</h2>
+        </div>
+        <div class="quote-grid">
+            {% for t in testimonials %}
+            <figure class="quote">
+                <blockquote><p>{{ t.quote|linebreaksbr }}</p></blockquote>
+                <figcaption>
+                    <span class="quote-name">{{ t.name }}</span>
+                    {% if t.role or t.organisation %}
+                    <span class="quote-role">{{ t.role }}{% if t.role and t.organisation %}, {% endif %}{{ t.organisation }}</span>
+                    {% endif %}
+                </figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- About -->
+<section class="section{% if not testimonials %} section-tint{% endif %}" id="about">
+    <div class="container about-grid">
+        <div class="about-photo">
+            <img src="{% static 'website/img/profile.jpg' %}" alt="Portrait of Femi Ayeyemi" width="480" height="560" loading="lazy"
+                 onerror="this.remove();">
+            <span class="about-monogram" aria-hidden="true">FA</span>
+        </div>
+        <div class="about-copy">
+            <p class="eyebrow">About</p>
+            <h2 class="heading">Hi, I'm Femi.</h2>
+            <p>
+                I'm a software developer who likes hard, practical problems: the kind where a business loses time to
+                paperwork, money goes untracked, or a process depends on someone remembering to do it. I turn those
+                problems into software that people actually use.
+            </p>
+            <p>
+                My path into technology ran through quality assurance and food safety. That work taught me how real
+                business processes run, why records matter, and how to plan for the things that go wrong. I bring the
+                same rigour to software: understand the process, design for the edge cases, test everything, and
+                leave a clear trail.
+            </p>
+            <p>
+                Today I build and run my own products, including a digital services and payments platform, an invoice
+                and receipt management system and a personal finance application, and I build custom solutions for
+                clients across different industries.
+            </p>
+            <dl class="about-facts">
+                <div><dt>I build</dt><dd>Websites, web apps, business and financial software, data tools, automation</dd></div>
+                <div><dt>Stack</dt><dd>Python, Django, PostgreSQL, MySQL, JavaScript, Bootstrap, REST APIs, payment gateways</dd></div>
+                <div><dt>Strengths</dt><dd>Business processes, data analysis, quality assurance, problem-solving</dd></div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="section section-contact" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-intro">
+            <p class="eyebrow eyebrow-light">Contact</p>
+            <h2 class="heading heading-light">Have a problem to solve? Let's talk.</h2>
+            <p>
+                Tell me what you're trying to achieve, whether it's a new website, a platform, or a process you
+                want to fix. I'll reply within two working days. The first call is free and comes with no obligation.
+            </p>
+            <ul class="contact-direct" role="list">
+                <li><span>Email</span><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></li>
+                <li><span>LinkedIn</span><a href="https://linkedin.com/in/ayeyoluwafemi" rel="noopener" target="_blank">in/ayeyoluwafemi</a></li>
+                <li><span>GitHub</span><a href="https://github.com/ayeyoluwafemi" rel="noopener" target="_blank">ayeyoluwafemi</a></li>
+            </ul>
+        </div>
+
+        <div class="contact-card">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="notice notice-{{ message.tags }}" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" action="{% url 'website:home' %}#contact" class="form" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="notice notice-error" role="alert">
+                    {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="hp-field" aria-hidden="true">
+                    <label for="id_website">Leave this field empty</label>
+                    <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="form-row">
+                    {% include 'website/_field.html' with field=form.name %}
+                    {% include 'website/_field.html' with field=form.email %}
+                </div>
+                {% include 'website/_field.html' with field=form.organisation %}
+                {% include 'website/_field.html' with field=form.project_type %}
+                {% include 'website/_field.html' with field=form.message %}
+
+                {% if TURNSTILE_SITE_KEY %}
+                <div class="cf-turnstile" data-sitekey="{{ TURNSTILE_SITE_KEY }}" data-theme="light"></div>
+                {% endif %}
+
+                <button type="submit" class="button button-block">Send message</button>
+                <p class="form-note">Your details are used only to reply to you. No mailing lists.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
