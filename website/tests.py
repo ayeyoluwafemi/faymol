@@ -124,6 +124,15 @@ class PageTests(TestCase):
         call_command('load_portfolio', stdout=open('/dev/null', 'w'))
         finance.refresh_from_db()
         self.assertEqual(finance.tagline, 'Edited')
+        # A missing cover is filled in without touching the text
+        irms = Project.objects.get(slug='invoice-receipt-management-system')
+        irms.image.delete(save=False)
+        irms.tagline = 'Edited too'
+        irms.save()
+        call_command('load_portfolio', stdout=open('/dev/null', 'w'))
+        irms.refresh_from_db()
+        self.assertTrue(irms.image.name.endswith('.jpg'))
+        self.assertEqual(irms.tagline, 'Edited too')
         for project in Project.objects.all():
             if project.image:
                 project.image.delete(save=False)

@@ -67,7 +67,7 @@ PROJECTS = [
     },
     {
         'slug': 'invoice-receipt-management-system',
-        'cover': None,
+        'cover': 'irms.jpg',
         'order': 2,
         'title': 'Invoice and Receipt Management System',
         'tagline': 'Invoicing, payments and receipts for growing businesses',
@@ -176,7 +176,12 @@ class Command(BaseCommand):
             project = Project.objects.filter(slug=slug).first()
 
             if project and not options['update']:
-                self.stdout.write(f'Kept existing: {project.title}')
+                if cover and not project.image:
+                    self._attach_cover(project, cover)
+                    project.save(update_fields=['image'])
+                    self.stdout.write(self.style.SUCCESS(f'Added cover: {project.title}'))
+                else:
+                    self.stdout.write(f'Kept existing: {project.title}')
                 continue
 
             created = project is None
@@ -187,7 +192,11 @@ class Command(BaseCommand):
             project.is_featured = True
 
             if cover and not project.image:
-                with open(SEED_DIR / cover, 'rb') as fh:
-                    project.image.save(cover, File(fh), save=False)
+                self._attach_cover(project, cover)
             project.save()
             self.stdout.write(self.style.SUCCESS(f'{"Added" if created else "Updated"}: {project.title}'))
+
+    @staticmethod
+    def _attach_cover(project, cover):
+        with open(SEED_DIR / cover, 'rb') as fh:
+            project.image.save(cover, File(fh), save=False)
